@@ -1,38 +1,38 @@
 # Not Tonight, Santa!
 
-A free, single-file Christmas arcade game. Sneak in, deliver the presents, dodge the kids and escape before time runs out.
+[Play the game](https://thomasjudes-del.github.io/not-tonight-santa/)
 
-## Play online
+A free Christmas stealth arcade game. Deliver gifts without waking the children. If they wake up, escape their snowballs and use cover.
 
-Expected GitHub Pages URL (once enabled): https://thomasjudes-del.github.io/not-tonight-santa/
+## v0.4: Six-house campaign
 
-## Play locally
+1. The silent cottage: sleeping child, creaky floorboards and a Christmas tree.
+2. The creaky staircase: a split-level interior, raised landing and two sleepers.
+3. Snowbound chalet: outdoor garden, ice and bells.
+4. The cat's Christmas: larger interior, sleeping children and a noisy cat.
+5. The snowy estate: outdoor estate, obstacles, sleeping and awake children.
+6. Christmas manor: indoor/outdoor level, combined hazards and final escape.
 
-Open `index.html` in a desktop browser. There are no dependencies, build steps, third-party assets or network requests. To play on mobile and share playable challenge links, publish the file to a static HTTPS host.
+Noise accumulates for nearby sleeping children; they wake gradually, investigate, and only start throwing snowballs when they spot Santa. A quiet completion earns a bonus. The campaign has a finish screen and score-sharing challenge link.
 
-- Move: arrow keys, WASD, ZQSD, click-and-hold with the mouse or drag on touch screens.
-- Dash: Space or the Dash button. Cooldown: 2.65 seconds.
+## Controls
+
+- Move: arrow keys, WASD, ZQSD or touch joystick.
+- Sneak: hold Shift or toggle the Sneak button.
+- Dash: Space or the Dash button.
+- Cookie: E or Cookie button, available in levels with a cat.
 - Pause: P or Escape.
-- Run over the glowing gift markers, then return to the green front door.
-- Avoid the kids' line of sight, snowballs, ice and noisy bells.
-- Complete progressively harder houses and beat your high score.
 
-## Deploy with GitHub Pages
+## Sound and rendering
 
-The game is already committed to `main`. In [Settings > Pages](https://github.com/thomasjudes-del/not-tonight-santa/settings/pages), choose **Deploy from a branch**, `main`, `/ (root)`, then Save. Open the published URL once deployment succeeds.
+New synthesized arrangements of the public-domain traditional melodies Silent Night and Jingle Bells. Tempo and accompaniment respond to suspicion and pursuit. Original 3D models, WebGL rendering and a software fallback. No external dependencies.
 
-The Challenge a Friend button includes the seed and score in the URL when the game is served over HTTP(S). A recipient opens the same starting challenge, with the score to beat. No account, server, global leaderboard or player database is needed. Local records are stored in the browser where local storage is available.
+## Hosting
 
-## Prototype scope (v0.1)
-
-- Responsive 2D Canvas rendering and original vector artwork.
-- Four handcrafted layouts, mirrored variations, changing starting conditions, progressive gift/enemy/trap counts and shorter timers.
-- Obstacle collision, enemy pathfinding, line of sight, pursuit, snowballs, dash, ice, bell triggers, sound effects, pause and retry.
-- Daily seed, shareable score challenges and browser-local high scores.
-- English UI. No online multiplayer, anti-cheat, analytics or global leaderboard.
+The repository is served by GitHub Pages. Both index.html and campaign.js must remain at the root. No build step.
 
 ## QA
 
-Validated in Chromium using Playwright: desktop and mobile viewport rendering, start, movement, dash, pause, resume, end and retry; no JavaScript exceptions observed. Checked navigability of targets in the first 40 generated houses for the test seed. Automated movement through the normal simulation cleared the first three houses and lost the final life in house four. This is functional QA, not a human playtest or a guarantee of replay appeal. Test actual mobile Safari and Chrome before public launch.
+Automated tests checked all six geometry layouts, gift and exit accessibility, CPU rasterizer output, waking transitions, an undetected first-house completion using the normal movement simulation, and a final campaign completion. The new release still requires human playtesting and browser/device-specific visual and audio QA. The software rasterizer is a fallback, not a guarantee of equivalent performance on all devices.
 
-Deployment is complete only once GitHub Pages reports a successful publication.
+Previous v0.3 is preserved on the archive-v0.3 branch.
