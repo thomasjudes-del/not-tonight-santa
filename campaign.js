@@ -1,4 +1,4 @@
-/* Six distinct environments for Not Tonight, Santa! v0.4. */
+/* Six distinct environments for Not Tonight, Santa! v0.5. */
 window.NTSLevels=function(api){
 const {box,sphere,cyl,wedge,beam,disk,pine,bank,fence,chalet,lamp,sleigh,color,P,mesh,seeded}=api;
 const rect=(x,z,w,d)=>({x,z,w,d});
@@ -7,15 +7,52 @@ const point=(x,z)=>({x,z});
 const hazard=(type,x,z,r,power,extra={})=>({type,x,z,r,power,...extra});
 const sleeper=(x,z,sx,sz,extra={})=>({x,z,sx,sz,...extra});
 const levels=[
-{name:"The silent cottage",kind:"interior",hint:"The child is asleep. Walk gently over creaky boards and near the tree.",time:78,home:point(0,6.45),gifts:[[-3.15,2.7],[4.3,.75],[1,-5.5]],walls:[rect(-4.65,-2.4,7.1,.22),rect(4.65,-2.4,7.1,.22)],props:[o("bed",-5.65,-5.0,2.45,3.05),o("dresser",5.9,-5.6,2.5,1.15),o("sofa",-5.6,.3,3.05,1.38),o("tree",5.8,-.35,1.65,1.65),o("table",-5.5,4.5,2.2,1.3),o("fire",6.7,3.8,1.8,.75)],hazards:[hazard("creak",0,2.65,.87,.60),hazard("creak",0,-2.4,.8,1.0),hazard("creak",-3.15,-4.6,.8,1.15),hazard("tree",5.8,-.35,1.48,.85)],kids:[sleeper(-5.65,-5.0,-3.95,-5.0)],cat:null,rooms:[{x:0,z:2.4,w:16.4,d:9.3,c:"#c89c6b"},{x:0,z:-4.95,w:16.4,d:5.0,c:"#b78d72"}],rugs:[[-3.2,2.7,2.7,1.8,"#a55061"],[4.0,2.8,3.4,2.5,"#486f67"]]},
-{name:"The creaky staircase",kind:"interior",hint:"Sneak up the stairs. Two children sleep on the raised landing.",time:83,home:point(0,6.5),gifts:[[-4.1,2.9],[3.7,-4.8],[-3.0,-5.8]],walls:[rect(-4.8,-2.45,6.8,.22),rect(4.8,-2.45,6.8,.22),rect(0,-5.5,.20,3.7)],props:[o("bed",-5.8,-5.25,2.3,2.9),o("bed",5.6,-5.15,2.3,2.9),o("tree",6.2,1.15,1.65,1.65),o("sofa",-5.8,1.1,3,1.3),o("dresser",3.35,3.85,1.2,1.75),o("table",-3.8,5.2,2,1.3)],stairs:{x:0,z:-1.35,w:2.45,d:2.2,h:.72},hazards:[hazard("stairs",0,-1.35,1.02,1.45),hazard("creak",-2.7,-4.15,.75,.95),hazard("tree",6.2,1.15,1.5,.85)],kids:[sleeper(-5.8,-5.25,-4.15,-5.25),sleeper(5.6,-5.15,3.95,-5.15)],cat:null,rooms:[{x:0,z:2.5,w:16.4,d:9.1,c:"#d3aa7d"},{x:0,z:-4.95,w:16.4,d:5.0,c:"#a88e77"}],rugs:[[-4,2.8,2.65,2,"#416f80"],[4.2,1.3,2.8,2.4,"#a74f54"]]},
-{name:"Snowbound chalet",kind:"garden",hint:"Ice makes you slide. Avoid the bells outside the sleeping child's window.",time:72,home:point(-.8,6.45),gifts:[[-5.4,-2.85],[5.1,-3.7],[1.95,3.0]],walls:[],props:[o("house",-4.9,-5.55,6.0,3.45),o("shed",5.8,-5.75,3.5,2.7),o("pine",4.1,-.75,1.55,1.55,{orn:true}),o("pine",-6.8,-.25,1.35,1.35),o("bank",-3.65,2.0,2.5,1.15),o("bank",5.9,3.8,1.85,1.1)],hazards:[hazard("ice",1.25,4.6,1.0,0),hazard("ice",-5.0,1.0,1,0),hazard("bell",-4.0,-3.15,.53,1.5),hazard("tree",4.1,-.75,1.45,.85)],kids:[sleeper(-5,-4.6,-4.9,-3.25,{hidden:true,sleepY:3.4})],cat:null,rugs:[]},
-{name:"The cat's Christmas",kind:"interior",hint:"The cat follows you and meows. A cookie distracts it without waking anyone.",time:81,home:point(0,6.5),gifts:[[-4.65,3.2],[5.1,3.5],[-3.1,-4.9],[4.25,-5.5]],walls:[rect(-4.8,-1.6,6.8,.22),rect(4.8,-1.6,6.8,.22),rect(0,-5.1,.22,4.6)],props:[o("bed",-6,-5.1,2.25,2.9),o("bed",6,-5.1,2.25,2.9),o("sofa",-5.9,1.15,3.0,1.35),o("sofa",5.7,.65,2.9,1.35),o("tree",-4.0,4.8,1.65,1.65),o("table",4.85,5.65,2.45,1.4),o("dresser",-3.25,-2.8,1.3,.95)],hazards:[hazard("creak",0,2.1,1,.9),hazard("creak",0,-1.6,.85,1.1),hazard("tree",-4,4.8,1.5,.9),hazard("bell",3.0,1.9,.48,1.15)],kids:[sleeper(-6,-5.1,-4.3,-5.1),sleeper(6,-5.1,4.3,-5.1)],cat:point(-.9,3.3),rooms:[{x:0,z:2.8,w:16.4,d:8.4,c:"#c2a078"},{x:0,z:-4.5,w:16.4,d:5.9,c:"#9f826a"}],rugs:[[-3.75,2.7,3.2,1.9,"#98634f"],[4.7,2.75,3.8,2.2,"#547a7b"]]},
-{name:"The snowy estate",kind:"garden",hint:"Find cover behind the snowbanks. One older child is already outside.",time:78,home:point(0,6.5),gifts:[[-5.3,-2.8],[5.4,-2.7],[-5.3,4.7],[5.9,5.4]],walls:[],props:[o("house",-5.2,-5.55,5.5,3.25),o("house",4.8,-5.5,5.7,3.4),o("bank",-3.0,.1,2.7,1.4),o("bank",3.2,2.3,2.8,1.35),o("pine",-6.4,1.0,1.5,1.5),o("pine",6.4,.05,1.5,1.5,{orn:true}),o("car",.0,-4.9,2.15,2.95),o("bank",-2.1,5.1,2.0,1.0)],hazards:[hazard("ice",0,1.5,1.1,0),hazard("ice",4.8,4.6,1.0,0),hazard("bell",-4.3,-3.0,.55,1.35),hazard("tree",6.4,.05,1.45,.9)],kids:[sleeper(-5.2,-4.55,-5.2,-3.3,{hidden:true,sleepY:3.5}),sleeper(4.8,-4.55,4.8,-3.2,{hidden:true,sleepY:3.5}),sleeper(1.1,-1.8,1.1,-1.8,{awake:true})],cat:point(-6,3.1),rugs:[]},
-{name:"Christmas manor",kind:"mixed",hint:"Cross the snowy courtyard, enter the manor and escape. All hazards are in play.",time:94,home:point(-5.8,6.45),gifts:[[-6.8,-3.75],[-3.1,2.8],[1.4,4.5],[5.6,1.1],[4.45,-5.25]],walls:[rect(-.55,-4.4,.23,6.1),rect(-.55,4.25,.23,6.2),rect(3.95,-2.2,8.3,.23)],props:[o("pine",-5.9,-5.85,1.55,1.55,{orn:true}),o("bank",-5.35,-.1,2.25,1.35),o("bank",-6.8,3.85,1.65,1.05),o("bed",6.5,-5.15,2.15,2.9),o("dresser",1.35,-5.7,1.4,1.1),o("sofa",5.75,3.6,3.1,1.4),o("tree",2.15,.85,1.5,1.5),o("fire",7.3,5.65,1.3,.8)],hazards:[hazard("ice",-3.1,-.6,1.0,0),hazard("bell",-.95,.15,.58,1.25),hazard("creak",1.0,3.1,.8,1.1),hazard("tree",2.15,.85,1.42,.9),hazard("creak",3.8,-2.2,.8,.95)],kids:[sleeper(6.5,-5.15,4.9,-5.15),sleeper(5.5,-.15,5.5,-.15,{awake:true}),sleeper(-4.3,-4.7,-4.3,-4.7,{awake:true})],cat:point(4.0,5.7),rooms:[{x:3.85,z:0,w:8.7,d:14.8,c:"#c69d6e"}],rugs:[[4.85,.8,3.1,2.1,"#4f7d6d"]]}
+{name:"The silent cottage",kind:"interior",hint:"The child is asleep. Walk gently over creaky boards and near the tree.",time:78,home:point(0,6.45),gifts:[[4.25,-.35],[6.55,2.55],[-3.80,-5.60]],walls:[rect(-4.65,-2.4,7.1,.22),rect(4.65,-2.4,7.1,.22)],props:[o("bed",-5.65,-5.0,2.45,3.05),o("dresser",5.9,-5.6,2.5,1.15),o("sofa",-5.6,.3,3.05,1.38),o("tree",5.8,-.35,1.65,1.65),o("table",-5.5,4.5,2.2,1.3),o("fire",6.7,3.8,1.8,.75)],hazards:[hazard("creak",0,2.65,.87,.60),hazard("creak",0,-2.4,.8,1.0),hazard("creak",-3.15,-4.6,.8,1.15),hazard("tree",5.8,-.35,1.48,.85)],kids:[sleeper(-5.65,-5.0,-3.95,-5.0)],cat:null,rooms:[{x:0,z:2.4,w:16.4,d:9.3,c:"#c89c6b"},{x:0,z:-4.95,w:16.4,d:5.0,c:"#b78d72"}],rugs:[[-3.2,2.7,2.7,1.8,"#a55061"],[4.0,2.8,3.4,2.5,"#486f67"]]},
+{name:"The creaky staircase",kind:"interior",hint:"Sneak up the stairs. Two children sleep on the raised landing.",time:83,home:point(0,6.5),gifts:[[4.65,1.15],[3.95,-5.15],[-3.95,-5.25]],walls:[rect(-4.8,-2.45,6.8,.22),rect(4.8,-2.45,6.8,.22),rect(0,-5.5,.20,3.7)],props:[o("bed",-5.8,-5.25,2.3,2.9),o("bed",5.6,-5.15,2.3,2.9),o("tree",6.2,1.15,1.65,1.65),o("sofa",-5.8,1.1,3,1.3),o("dresser",3.35,3.85,1.2,1.75),o("table",-3.8,5.2,2,1.3)],stairs:{x:0,z:-1.35,w:2.45,d:2.2,h:.72},hazards:[hazard("stairs",0,-1.35,1.02,1.45),hazard("creak",-2.7,-4.15,.75,.95),hazard("tree",6.2,1.15,1.5,.85)],kids:[sleeper(-5.8,-5.25,-4.15,-5.25),sleeper(5.6,-5.15,3.95,-5.15)],cat:null,rooms:[{x:0,z:2.5,w:16.4,d:9.1,c:"#d3aa7d"},{x:0,z:-4.95,w:16.4,d:5.0,c:"#a88e77"}],rugs:[[-4,2.8,2.65,2,"#416f80"],[4.2,1.3,2.8,2.4,"#a74f54"]]},
+{name:"Snowbound chalet",kind:"garden",hint:"Ice makes you slide. Avoid the bells outside the sleeping child's window.",time:72,home:point(-.8,6.45),gifts:[[-4.90,-2.85],[5.80,-3.7],[4.10,.85]],walls:[],props:[o("house",-4.9,-5.55,6.0,3.45),o("shed",5.8,-5.75,3.5,2.7),o("pine",4.1,-.75,1.55,1.55,{orn:true}),o("pine",-6.8,-.25,1.35,1.35),o("bank",-3.65,2.0,2.5,1.15),o("bank",5.9,3.8,1.85,1.1)],hazards:[hazard("ice",1.25,4.6,1.0,0),hazard("ice",-5.0,1.0,1,0),hazard("bell",-4.0,-3.15,.53,1.5),hazard("tree",4.1,-.75,1.45,.85)],kids:[sleeper(-5,-4.6,-4.9,-3.25,{hidden:true,sleepY:3.4})],cat:null,rugs:[]},
+{name:"The cat's Christmas",kind:"interior",hint:"The cat follows you and meows. A cookie distracts it without waking anyone.",time:81,home:point(0,6.5),gifts:[[-2.45,4.80],[5.10,3.50],[-4.25,-5.10],[4.25,-5.5]],walls:[rect(-4.8,-1.6,6.8,.22),rect(4.8,-1.6,6.8,.22),rect(0,-5.1,.22,4.6)],props:[o("bed",-6,-5.1,2.25,2.9),o("bed",6,-5.1,2.25,2.9),o("sofa",-5.9,1.15,3.0,1.35),o("sofa",5.7,.65,2.9,1.35),o("tree",-4.0,4.8,1.65,1.65),o("table",4.85,5.65,2.45,1.4),o("dresser",-3.25,-2.8,1.3,.95)],hazards:[hazard("creak",0,2.1,1,.9),hazard("creak",0,-1.6,.85,1.1),hazard("tree",-4,4.8,1.5,.9),hazard("bell",3.0,1.9,.48,1.15)],kids:[sleeper(-6,-5.1,-4.3,-5.1),sleeper(6,-5.1,4.3,-5.1)],cat:point(-.9,3.3),rooms:[{x:0,z:2.8,w:16.4,d:8.4,c:"#c2a078"},{x:0,z:-4.5,w:16.4,d:5.9,c:"#9f826a"}],rugs:[[-3.75,2.7,3.2,1.9,"#98634f"],[4.7,2.75,3.8,2.2,"#547a7b"]]},
+{name:"The snowy estate",kind:"garden",hint:"Find cover behind the snowbanks. One older child is already outside.",time:78,home:point(0,6.5),gifts:[[-5.2,-2.8],[4.8,-2.7],[-5.3,4.7],[6.4,1.65]],walls:[],props:[o("house",-5.2,-5.55,5.5,3.25),o("house",4.8,-5.5,5.7,3.4),o("bank",-3.0,.1,2.7,1.4),o("bank",3.2,2.3,2.8,1.35),o("pine",-6.4,1.0,1.5,1.5),o("pine",6.4,.05,1.5,1.5,{orn:true}),o("car",.0,-4.9,2.15,2.95),o("bank",-2.1,5.1,2.0,1.0)],hazards:[hazard("ice",0,1.5,1.1,0),hazard("ice",4.8,4.6,1.0,0),hazard("bell",-4.3,-3.0,.55,1.35),hazard("tree",6.4,.05,1.45,.9)],kids:[sleeper(-5.2,-4.55,-5.2,-3.3,{hidden:true,sleepY:3.5}),sleeper(4.8,-4.55,4.8,-3.2,{hidden:true,sleepY:3.5}),sleeper(1.1,-1.8,1.1,-1.8,{awake:true})],cat:point(-6,3.1),rugs:[]},
+{name:"Christmas manor",kind:"mixed",hint:"Cross the snowy courtyard, enter the manor and escape. All hazards are in play.",time:94,home:point(-5.8,6.45),gifts:[[-5.90,-4.20],[-3.1,2.8],[2.15,2.50],[6.10,5.30],[4.45,-5.25]],walls:[rect(-.55,-4.4,.23,6.1),rect(-.55,4.25,.23,6.2),rect(3.95,-2.2,8.3,.23)],props:[o("pine",-5.9,-5.85,1.55,1.55,{orn:true}),o("bank",-5.35,-.1,2.25,1.35),o("bank",-6.8,3.85,1.65,1.05),o("bed",6.5,-5.15,2.15,2.9),o("dresser",1.35,-5.7,1.4,1.1),o("sofa",5.75,3.6,3.1,1.4),o("tree",2.15,.85,1.5,1.5),o("fire",7.3,5.65,1.3,.8)],hazards:[hazard("ice",-3.1,-.6,1.0,0),hazard("bell",-.95,.15,.58,1.25),hazard("creak",1.0,3.1,.8,1.1),hazard("tree",2.15,.85,1.42,.9),hazard("creak",3.8,-2.2,.8,.95)],kids:[sleeper(6.5,-5.15,4.9,-5.15),sleeper(5.5,-.15,5.5,-.15,{awake:true}),sleeper(-4.3,-4.7,-4.3,-4.7,{awake:true})],cat:point(4.0,5.7),rooms:[{x:3.85,z:0,w:8.7,d:14.8,c:"#c69d6e"}],rugs:[[4.85,.8,3.1,2.1,"#4f7d6d"]]}
 ];
 // Open door between the manor's two indoor rooms.
 levels[5].walls.splice(2,1,rect(1.05,-2.2,3.0,.23),rect(6.5,-2.2,3.1,.23));
+
+// Physical floor materials. The same board geometry is used for collision/noise contact.
+const worn=[
+[rect(0,-2.40,2.08,.61),rect(-3.22,-4.62,.55,1.20),rect(.90,1.93,.55,1.20)],
+[rect(-2.65,-4.18,.55,1.20),rect(2.65,-4.18,.55,1.20)],
+[],
+[rect(0,-1.6,2.55,.60),rect(-.26,2.13,.55,1.20),rect(3.22,-3.75,.55,1.20)],
+[],
+[rect(3.80,-2.20,2.48,.60),rect(1.0,3.1,.55,1.20)]
+];
+for(let i=0;i<levels.length;i++){const l=levels[i];l.boards=worn[i];l.hazards=l.hazards.filter(t=>t.type==="bell"||t.type==="ice");l.trees=l.props.filter(p=>p.type==="tree"||(p.type==="pine"&&p.orn));}
+// Surface type is derived from visible geometry, not circular trigger labels.
+function surface(l,x,z){const s=l.stairs;
+if(s&&Math.abs(x-s.x)<=s.w/2&&z<=s.z+s.d/2&&z>=s.z-s.d/2){return{type:"stairs",id:"stair"+Math.min(5,Math.floor((s.z+s.d/2-z)*6/s.d))}}
+if(l.kind==="garden"||(l.kind==="mixed"&&x<-.55))return{type:"snow",id:"snow"};
+for(let r of l.rugs){if(Math.abs(x-r[0])<r[2]/2&&Math.abs(z-r[1])<r[3]/2)return{type:"rug",id:"rug"}}
+for(let i=0;i<l.boards.length;i++){let p=l.boards[i];if(Math.abs(x-p.x)<=p.w/2&&Math.abs(z-p.z)<=p.d/2)return{type:"loose",id:"loose"+i}}
+return{type:"wood",id:"wood"}
+}
+function board(b,l,p){let y=heightAt(l,p.x,p.z)+.129;box(b,p.x,y,p.z,p.w,.045,p.d,"#a57b54",0,.004);
+// Slightly lifted edge, irregular split and dark nail heads; no warning symbol.
+box(b,p.x-p.w*.39,y+.028,p.z,p.w*.20,.026,p.d*.94,"#bc9060",0,.004);
+let along=p.w>p.d;const a=along?p.w:p.d;
+for(let i=0;i<4;i++){let v=-a*.38+i*a*.21,w=v+a*.19;let side=i%2===0?-.046:.045;
+let x1=along?p.x+v:p.x+side,z1=along?p.z+side:p.z+v,x2=along?p.x+w:p.x-side,z2=along?p.z-side:p.z+w;
+beam(b,x1,y+.026,z1,x2,y+.026,z2,.021,.014,"#59412e")}
+for(let k of [-1,1]){let x=along?p.x+k*p.w*.43:p.x,z=along?p.z:p.z+k*p.d*.43;cyl(b,x,y+.026,z,.023,.023,.01,"#604c42",0,6)}
+}
+function doorway(b,l){let x=l.home.x,z=7.37,y=heightAt(l,x,z);for(let a of [-1,1])box(b,x+a*.82,y+.78,z,.15,1.57,.22,"#936345",0,.025);box(b,x,y+1.61,z,1.80,.18,.22,"#b68757",0,.025);box(b,x-.76,y+.74,z-.68,.15,1.45,1.38,"#397064",0,.03);sphere(b,x-.67,y+.72,z-1.19,.06,.06,.06,P.gold,0,8)}
+function christmasTree(b,snow=false){if(snow){pine(b,0,0,1,true);return}
+cyl(b,0,.10,0,.64,.60,.12,"#9e4854",0,14);cyl(b,0,.28,0,.13,.10,.50,"#805447",0,12);
+for(let i=0;i<4;i++){let y=.67+i*.43,r=.83-i*.17;for(let j=0;j<2;j++){let h=.86-j*.17;cyl(b,0,y+j*.10,0,r*(1-j*.12),.026,h,["#245c45","#367d5c","#4b9270","#397c60"][i],j*.23,16)}}
+for(let i=0;i<22;i++){let a=i*2.4,lev=i%4,r=(.76-lev*.16),y=.57+lev*.43+(i%2)*.12;sphere(b,Math.cos(a)*r,y,Math.sin(a)*r,.083,.083,.083,color([P.red,P.gold,"#83c7c6"][i%3],.15),0,9)}
+for(let i=0;i<15;i++){let a=i*2.42,lev=i%3,r=.66-lev*.15;sphere(b,Math.cos(a)*r,.70+lev*.45,Math.sin(a)*r,.042,.045,.042,color("#ffe4a3",.9),0,6)}
+sphere(b,0,2.33,0,.13,.19,.13,color(P.gold,.75),0,10)}
+function treeModel(snow=false){return mesh(b=>christmasTree(b,snow))}
+
 function heightAt(l,x,z){if(!l.stairs)return 0;const s=l.stairs;if(z<=s.z-s.d/2)return s.h;if(Math.abs(x-s.x)<s.w/2+.08&&z<s.z+s.d/2){return s.h*Math.max(0,Math.min(1,(s.z+s.d/2-z)/s.d))}return 0}
 function obstacles(l){return l.walls.concat(l.props.map(p=>rect(p.x,p.z,p.w,p.d)))}
 function floorY(l,x,z){return .075+heightAt(l,x,z)}
@@ -23,7 +60,7 @@ function wall(b,l,p){const y=heightAt(l,p.x,p.z),h=.88;if(l.stairs&&Math.abs(p.z
 function outerWall(b,l,x,z,w,d,back=false){const y=heightAt(l,x,z),h=back?1.65:.42;box(b,x,y+h/2,z,w,h,d,back?"#a95b58":"#d8ba91",0,.035);box(b,x,y+h+.015,z,w+.08,.11,d+.08,"#f2dbad",0,.025);if(back&&w>d){for(let xx=x-w/2+1.7;xx<x+w/2-1;xx+=3.6){box(b,xx,y+1.02,z+.15,1.28,.85,.10,"#754b3f",0,.035);box(b,xx,y+1.02,z+.22,1.10,.68,.075,color("#79bad6",.22),0,.025);box(b,xx,y+1.02,z+.27,.055,.73,.045,"#f8e8c8",0,.012);box(b,xx,y+1.02,z+.27,1.13,.055,.045,"#f8e8c8",0,.012)}}}
 function rug(b,l,x,z,w,d,c){const y=floorY(l,x,z)+.03;box(b,x,y,z,w,.035,d,c,0,.09);box(b,x,y+.021,z,w-.20,.012,d-.20,"#e4bb86",0,.06);box(b,x,y+.030,z,w-.32,.012,d-.32,c,0,.05);for(let i=-1;i<=1;i++){disk(b,x+i*w*.24,y+.042,z,.19,.12,"#efce93",12)}}
 function furniture(b,l,p){let {type,x,z,w,d}=p,y=heightAt(l,x,z);const B=(xx,yy,zz,ww,h,dd,c,r=.06)=>box(b,x+xx,y+yy,z+zz,ww,h,dd,c,0,r),S=(xx,yy,zz,rx,ry,rz,c)=>sphere(b,x+xx,y+yy,z+zz,rx,ry,rz,c,0,10);
-if(type==="tree"){if(y===0){pine(b,x,z,.88,true)}else{let a=mesh; /* elevated trees are not used */}return}
+if(type==="tree"||(type==="pine"&&p.orn))return;
 if(type==="pine"){pine(b,x,z,p.orn?1.0:.86,!!p.orn);return}
 if(type==="bank"){bank(b,x,z,w,d);return}
 if(type==="house"||type==="shed"){chalet(b,x,z,w,d);return}
@@ -53,9 +90,11 @@ if(l.kind==="interior"){outerWall(b,l,xmin,0,.20,14.8,true);outerWall(b,l,-4.75,
 else outerWall(b,l,4.0,7.48,8.5,.20,false);
 for(let q of l.rugs)rug(b,l,...q);
 }
+for(let p of l.boards)board(b,l,p);
+if(l.kind==='interior')doorway(b,l);
 for(let w of l.walls)wall(b,l,w);
 for(let p of l.props)furniture(b,l,p);
 for(let i=0;i<9;i++){let x=l.kind==="mixed"?1.0+i*.8:-7.1+i*1.75;let y=heightAt(l,x,-7.3);if(l.kind!=="garden")sphere(b,x,y+1.45,-7.25,.07,.075,.07,color([P.red,P.gold,P.green][i%3],.8),0,8)}
 })}
-return {levels,build,obstacles,heightAt}
+return {levels,build,obstacles,heightAt,surface,treeModel}
 };
