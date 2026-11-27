@@ -4,16 +4,16 @@
 
 A free Christmas stealth arcade game. Deliver gifts without waking the children. If they wake up, escape their snowballs and use cover.
 
-## v0.5: Six-house campaign and physical stealth
+## v0.6: Natural delivery and first cottage redesign
 
-1. The silent cottage: sleeping child, creaky floorboards and a Christmas tree.
+1. Christmas Eve: distinct entry hall, bedroom, kitchen, sitting room and lounge. Deliver all three presents underneath the Christmas tree, then exit.
 2. The creaky staircase: a split-level interior, raised landing and two sleepers.
 3. Snowbound chalet: outdoor garden, ice and bells.
 4. The cat's Christmas: larger interior, sleeping children and a noisy cat.
 5. The snowy estate: outdoor estate, obstacles, sleeping and awake children.
 6. Christmas manor: indoor/outdoor level, combined hazards and final escape.
 
-Walking speed and visible floor materials determine footstep noise. Loose boards and individual stair treads produce creaks, rugs dampen sound, and decorated trees shake and rustle on contact. No advance text labels identify noisy spots. Gifts are grounded near plausible delivery locations. Noise accumulates for nearby sleeping children; they wake gradually, investigate, and only start throwing snowballs when they spot Santa. A quiet completion earns a bonus. The campaign has a finish screen and score-sharing challenge link.
+Walking speed and visible floor materials determine footstep noise. Loose boards and individual stair treads produce creaks, rugs dampen sound, and decorated trees shake and rustle on contact. No advance text labels identify noisy spots. Gifts are delivered automatically when Santa approaches a visible delivery rug or tree skirt; the parcels appear with a short drop animation. The first house uses a single group delivery below the tree. Noise accumulates for nearby sleeping children; they wake gradually, investigate, and only start throwing snowballs when they spot Santa. A quiet completion earns a bonus. The campaign has a finish screen and score-sharing challenge link.
 
 ## Controls
 
@@ -33,6 +33,6 @@ The repository is served by GitHub Pages. Both index.html and campaign.js must r
 
 ## QA
 
-Automated tests checked all six geometry layouts, gift and exit accessibility, CPU rasterizer output, waking transitions, an undetected first-house completion using the normal movement simulation, and a final campaign completion. v0.5 simulation additionally verified all gift locations, six distinct staircase treads, contact-induced tree movement, a quiet first-house route without waking a child and the same route at ordinary speed waking the child. The new release still requires human playtesting and browser/device-specific visual and audio QA. The software rasterizer is a fallback, not a guarantee of equivalent performance on all devices.
+Automated tests checked all six geometry layouts, gift and exit accessibility, CPU rasterizer output, waking transitions, an undetected first-house completion using the normal movement simulation, and a final campaign completion. v0.5 simulation additionally verified all gift locations, six distinct staircase treads, contact-induced tree movement, a quiet first-house route without waking a child and the same route at ordinary speed waking the child. v0.6 also verified the six levels' gift interactions, rendered the first house before and after delivery with the CPU rasterizer, and completed the first house through simulated movement. The new release still requires human playtesting and browser/device-specific visual and audio QA. The software rasterizer is a fallback, not a guarantee of equivalent performance on all devices.
 
-Previous versions are preserved on archive-v0.3 and archive-v0.4.
+Previous versions are preserved on archive-v0.3, archive-v0.4 and archive-v0.5.
