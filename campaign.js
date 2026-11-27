@@ -1,6 +1,7 @@
 /* Six distinct environments for Not Tonight, Santa! v0.6. */
 window.NTSLevels=function(api){
 const {box,sphere,cyl,wedge,beam,disk,pine,bank,fence,chalet,lamp,sleigh,color,P,mesh,seeded}=api;
+const TAU=Math.PI*2;
 const rect=(x,z,w,d)=>({x,z,w,d});
 const o=(type,x,z,w,d,extra={})=>({type,x,z,w,d,...extra});
 const point=(x,z)=>({x,z});
