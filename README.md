@@ -4,7 +4,7 @@
 
 A free Christmas stealth arcade game. Deliver gifts without waking the children. If they wake up, escape their snowballs and use cover.
 
-## v0.4: Six-house campaign
+## v0.5: Six-house campaign and physical stealth
 
 1. The silent cottage: sleeping child, creaky floorboards and a Christmas tree.
 2. The creaky staircase: a split-level interior, raised landing and two sleepers.
@@ -13,7 +13,7 @@ A free Christmas stealth arcade game. Deliver gifts without waking the children.
 5. The snowy estate: outdoor estate, obstacles, sleeping and awake children.
 6. Christmas manor: indoor/outdoor level, combined hazards and final escape.
 
-Noise accumulates for nearby sleeping children; they wake gradually, investigate, and only start throwing snowballs when they spot Santa. A quiet completion earns a bonus. The campaign has a finish screen and score-sharing challenge link.
+Walking speed and visible floor materials determine footstep noise. Loose boards and individual stair treads produce creaks, rugs dampen sound, and decorated trees shake and rustle on contact. No advance text labels identify noisy spots. Gifts are grounded near plausible delivery locations. Noise accumulates for nearby sleeping children; they wake gradually, investigate, and only start throwing snowballs when they spot Santa. A quiet completion earns a bonus. The campaign has a finish screen and score-sharing challenge link.
 
 ## Controls
 
@@ -33,6 +33,6 @@ The repository is served by GitHub Pages. Both index.html and campaign.js must r
 
 ## QA
 
-Automated tests checked all six geometry layouts, gift and exit accessibility, CPU rasterizer output, waking transitions, an undetected first-house completion using the normal movement simulation, and a final campaign completion. The new release still requires human playtesting and browser/device-specific visual and audio QA. The software rasterizer is a fallback, not a guarantee of equivalent performance on all devices.
+Automated tests checked all six geometry layouts, gift and exit accessibility, CPU rasterizer output, waking transitions, an undetected first-house completion using the normal movement simulation, and a final campaign completion. v0.5 simulation additionally verified all gift locations, six distinct staircase treads, contact-induced tree movement, a quiet first-house route without waking a child and the same route at ordinary speed waking the child. The new release still requires human playtesting and browser/device-specific visual and audio QA. The software rasterizer is a fallback, not a guarantee of equivalent performance on all devices.
 
-Previous v0.3 is preserved on the archive-v0.3 branch.
+Previous versions are preserved on archive-v0.3 and archive-v0.4.
